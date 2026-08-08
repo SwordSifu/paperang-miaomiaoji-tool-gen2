@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Interactive terminal UI for the Paperang 2 printer (for direct human use).
+"""Interactive terminal UI for the Paperang 1 (P1) printer (for direct human use).
 
 Launch via:
     python paperang/interactive.py
@@ -18,7 +18,7 @@ image_process_mode = "floyd"
 
 
 class PrinterCLI:
-    """Interactive command-line interface for the Paperang 2 printer."""
+    """Interactive command-line interface for the Paperang 1 (P1) printer."""
 
     def __init__(self, mmj):
         self.mmj = mmj
@@ -30,13 +30,13 @@ class PrinterCLI:
 
         if self.mmj.connected:
             self.mmj.registerCrcKeyToBt()
-            self.mmj.sendDensityToBt(100)
+            self.mmj.sendDensityToBt(95)
             self.mmj.sendPowerOffTimeToBt(0)
             text = ""
             while True:
                 self._process_text(text)
                 try:
-                    text = input("喵喵机2 > ").strip()
+                    text = input("喵喵机P1 > ").strip()
                 except (EOFError, KeyboardInterrupt):
                     print("\n退出。")
                     break
@@ -44,7 +44,7 @@ class PrinterCLI:
             logging.error("Oops! Cannot establish connection with Paperang devices.")
 
     def _help_text(self):
-        return """欢迎使用Paperang2终端打印工具@2025
+        return """欢迎使用Paperang1终端打印工具@2026
 反馈邮箱：createskyblue@outlook.com
 项目地址：https://github.com/createskyblue/paperang-miaomiaoji-tool-gen2
 感谢：https://github.com/ihciah/miaomiaoji-tool
@@ -145,3 +145,4 @@ if __name__ == "__main__":
     mmj = BtManager(cfg)
     cli = PrinterCLI(mmj)
     cli.run()
+

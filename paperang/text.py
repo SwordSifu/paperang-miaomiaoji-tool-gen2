@@ -1,4 +1,4 @@
-"""Text-to-bitmap conversion for Paperang 2 printing."""
+﻿"""Text-to-bitmap conversion for Paperang 1 (P1) printing (384 dots per line)."""
 
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -11,7 +11,7 @@ class TextConverter:
 
     @staticmethod
     def text2bmp(text, font_size=24):
-        """Render text to a 576px-wide bitmap and convert to printer data.
+        """Render text to a 384px-wide bitmap and convert to printer data.
 
         Args:
             text: The text string to print (supports \\n for newlines).
@@ -36,14 +36,14 @@ class TextConverter:
             except Exception:
                 continue
 
-        # Word-wrap text into lines fitting 576px
+        # Word-wrap text into lines fitting 384px
         lines = []
         for paragraph in text.split('\n'):
             line = ''
             for char in paragraph:
                 test_line = line + char
                 bbox = font.getbbox(test_line)
-                if bbox[2] <= 576:
+                if bbox[2] <= 384:
                     line = test_line
                 else:
                     lines.append(line)
@@ -53,7 +53,7 @@ class TextConverter:
 
         line_height = font.getbbox('A')[3]
 
-        img = Image.new('L', (576, line_height * len(lines) + 10), 255)
+        img = Image.new('L', (384, line_height * len(lines) + 10), 255)
         draw = ImageDraw.Draw(img)
 
         y_text = 0
@@ -62,3 +62,4 @@ class TextConverter:
             y_text += line_height
 
         return ImageConverter.im2bmp(img)
+

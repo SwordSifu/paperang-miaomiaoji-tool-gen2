@@ -1,16 +1,16 @@
-> 🤖 **AI assistants:** 请先阅读 [SKILL.md](SKILL.md) 了解如何与本项目交互。
+﻿> 🤖 **AI assistants:** 请先阅读 [SKILL.md](SKILL.md) 了解如何与本项目交互。
 > *AI assistants: read [SKILL.md](SKILL.md) first for instructions on using this project.*
 
-# 🖨️ Paperang 2 喵喵机工具
+# 🖨️ Paperang 1 喵喵机工具
 
 [![License](https://img.shields.io/github/license/createskyblue/paperang-miaomiaoji-tool-gen2)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Windows-blue.svg)]()
 
-> 基于 [ihciah/paperang-miaomiaoji-tool](https://github.com/ihciah/miaomiaoji-tool) 适配，专为 **喵喵机2代 (Paperang 2)** 优化的蓝牙打印工具。
+> 基于 [ihciah/paperang-miaomiaoji-tool](https://github.com/ihciah/miaomiaoji-tool) 适配，专为 **喵喵机1代 (Paperang P1)** 优化的蓝牙打印工具。
 > 支持 **命令行模式**（适合脚本/AI 调用）与 **交互式模式**（适合人工直接使用）。
 
-A Python tool for controlling the **Paperang 2** portable Bluetooth thermal printer. Supports both a
+A Python tool for controlling the **Paperang 1 (P1)** portable Bluetooth thermal printer. Supports both a
 **CLI mode** (for scripts / AI agents) and an **interactive mode** (for direct human use).
 
 ![实拍效果](img/PixPin_2026-07-06_22-24-31.jpg)
@@ -20,7 +20,7 @@ A Python tool for controlling the **Paperang 2** portable Bluetooth thermal prin
 ## ✨ 功能特性 / Features
 
 - 🔤 **文本打印** — 支持中英文，可调字体大小（8–72pt），集成 MapleMono 等宽字体
-- 🖼️ **图片打印** — 自动旋转、缩放至 576px 宽度，支持 Floyd-Steinberg 扩散二值化与自适应阈值两种模式
+- 🖼️ **图片打印** — 自动旋转、缩放至 384px 宽度，支持 Floyd-Steinberg 扩散二值化与自适应阈值两种模式
 - 📱 **二维码打印** — 一键生成并打印二维码
 - ⚙️ **设备控制** — 自检打印、走纸、浓度调节、自动关机时间设置
 - 💻 **双模式** — `python -m paperang <command>` 命令行 + `python -m paperang interactive` 交互式
@@ -175,7 +175,7 @@ paperang-miaomiaoji-tool-gen2/
 | `floyd` | Floyd-Steinberg 误差扩散 | 照片、渐变图、连续色调 |
 | `adaptive` | 局部自适应阈值 | 文档、线稿、高对比度图形 |
 
-图像自动旋转以获得最佳打印方向，宽度统一缩放至 576 像素。
+图像自动旋转以获得最佳打印方向，宽度统一缩放至 384 像素。
 
 ---
 
@@ -183,10 +183,11 @@ paperang-miaomiaoji-tool-gen2/
 
 - 原始项目 [ihciah/miaomiaoji-tool](https://github.com/ihciah/miaomiaoji-tool) — 喵喵机蓝牙协议逆向
 - 字体 [subframe7536/maple-font](https://github.com/subframe7536/maple-font) — MapleMono 等宽字体
-- 作者 [createskyblue](https://github.com/createskyblue) — 二代适配、CLI 重构、交互式功能
+- 作者 [createskyblue](https://github.com/createskyblue) — 一代(P1)适配、CLI 重构、交互式功能
 
 ---
 
 ## 📄 License
 
 MIT © [ihciah](https://github.com/ihciah), [createskyblue](https://github.com/createskyblue)
+

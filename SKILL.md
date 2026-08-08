@@ -1,12 +1,12 @@
 ---
 name: paperang
 description: >-
-  控制喵喵机2（Paperang Gen2）热敏打印机。支持打印文字、打印图片、打印二维码、
+  控制喵喵机1代（Paperang P1）热敏打印机。支持打印文字、打印图片、打印二维码、
   打印自检页、走纸、查看串口配置。
   触发词：打印、printer、paperang、喵喵机、打印文字、打印图片、打印二维码、走纸、selftest。
 ---
 
-# Paperang 2 (喵喵机2) 打印 Skill
+# Paperang 1 (喵喵机P1) 打印 Skill
 
 **IRON LAW: 执行打印前必须确认串口已配置（config.json 存在且有效）。绝不猜测串口号；首次使用必须引导用户完成串口配置。检查方法：`uv run python -m paperang config`。**
 
