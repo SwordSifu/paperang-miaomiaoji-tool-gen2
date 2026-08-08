@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Paperang 2 (喵喵机2) command-line print tool.
+"""Paperang 1 (喵喵机P1) command-line print tool.
 
 Usage:
     python -m paperang text "hello"
@@ -28,7 +28,7 @@ def init_printer():
         print("打印机连接失败，请检查串口配置与设备连接。", file=sys.stderr)
         sys.exit(1)
     mmj.registerCrcKeyToBt()
-    mmj.sendDensityToBt(100)
+    mmj.sendDensityToBt(95)
     mmj.sendPowerOffTimeToBt(0)
     return mmj
 
@@ -115,7 +115,7 @@ def cmd_interactive(args):
 def main():
     parser = argparse.ArgumentParser(
         prog="paperang",
-        description="喵喵机2 Paperang 命令行打印工具"
+        description="喵喵机P1 Paperang 命令行打印工具"
     )
     subparsers = parser.add_subparsers(dest="command")
 
@@ -170,3 +170,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

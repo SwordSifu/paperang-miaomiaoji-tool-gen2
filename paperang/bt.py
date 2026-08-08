@@ -1,4 +1,4 @@
-"""Bluetooth / serial communication manager for Paperang 2 printer."""
+"""Bluetooth / serial communication manager for Paperang 1 (P1) printer."""
 
 import struct
 import zlib
@@ -9,11 +9,17 @@ from paperang.const import BtCommandByte
 
 
 class BtManager:
-    """Manages Bluetooth SPP serial communication with the Paperang 2 printer."""
+    """Manages Bluetooth SPP serial communication with the Paperang 1 (P1) printer.
 
-    max_send_msg_length = 1008
+    P1 driver differences vs the P2 version:
+      * CRC32 initial key ``standardKey`` is 0x35769521 (P1 firmware),
+      * the CRC key registration handshake sends ``new_key ^ standardKey``
+        (see ``registerCrcKeyToBt``), same as the original ihciah P1 tool.
+    """
+
+    max_send_msg_length = 2016
     max_recv_msg_length = 1024
-    standardKey = 0x00000000
+    standardKey = 0x35769521
 
     def __init__(self, cfg):
         self.crckeyset = False
@@ -92,8 +98,14 @@ class BtManager:
 
     # ── high-level commands ──────────────────────────────────────────
 
-    def registerCrcKeyToBt(self):
-        self.sendMsgAllPackage(bytes.fromhex("0218000400219576351cdf442103"))
+    # P1 firmware default CRC32 initial key (from the original ihciah P1 tool)
+    DEFAULT_CRC_KEY = 0x06b8ef59
+
+    def registerCrcKeyToBt(self, key=DEFAULT_CRC_KEY):
+        msg = struct.pack('<I', int(key ^ self.standardKey))
+        self.sendToBt(msg, BtCommandByte.PRT_SET_CRC_KEY, need_reply=False)
+        self.crcKey = key
+        self.crckeyset = True
 
     def sendPaperTypeToBt(self, paperType=0):
         msg = struct.pack('<B', paperType)
