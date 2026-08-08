@@ -1,4 +1,4 @@
-﻿[project]
+[project]
 name = "paperang"
 version = "2.1.0"
 description = "Paperang 1 (喵喵机P1) Bluetooth thermal printer CLI tool"

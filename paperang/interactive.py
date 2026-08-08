@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Interactive terminal UI for the Paperang 1 (P1) printer (for direct human use).
 

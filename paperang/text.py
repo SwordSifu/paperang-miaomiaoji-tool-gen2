@@ -1,4 +1,4 @@
-﻿"""Text-to-bitmap conversion for Paperang 1 (P1) printing (384 dots per line)."""
+"""Text-to-bitmap conversion for Paperang 1 (P1) printing (384 dots per line)."""
 
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -7,7 +7,7 @@ from paperang.image import ImageConverter
 
 
 class TextConverter:
-    """Converts text into bitmap data suitable for the Paperang 2 printer."""
+    """Converts text into bitmap data suitable for the Paperang 1 (P1) printer (384 dots per line)."""
 
     @staticmethod
     def text2bmp(text, font_size=24):

@@ -98,9 +98,12 @@ class BtManager:
 
     # ── high-level commands ──────────────────────────────────────────
 
-    def registerCrcKeyToBt(self, key=0x6968634 ^ 0x2e696d):
+    # P1 firmware default CRC32 initial key (from the original ihciah P1 tool)
+    DEFAULT_CRC_KEY = 0x06b8ef59
+
+    def registerCrcKeyToBt(self, key=DEFAULT_CRC_KEY):
         msg = struct.pack('<I', int(key ^ self.standardKey))
-        self.sendToBt(msg, BtCommandByte.PRT_SET_CRC_KEY)
+        self.sendToBt(msg, BtCommandByte.PRT_SET_CRC_KEY, need_reply=False)
         self.crcKey = key
         self.crckeyset = True
 

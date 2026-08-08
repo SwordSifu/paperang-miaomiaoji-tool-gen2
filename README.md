@@ -1,4 +1,4 @@
-﻿> 🤖 **AI assistants:** 请先阅读 [SKILL.md](SKILL.md) 了解如何与本项目交互。
+> 🤖 **AI assistants:** 请先阅读 [SKILL.md](SKILL.md) 了解如何与本项目交互。
 > *AI assistants: read [SKILL.md](SKILL.md) first for instructions on using this project.*
 
 # 🖨️ Paperang 1 喵喵机工具

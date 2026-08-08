@@ -1,4 +1,4 @@
-﻿"""Image processing: dithering, thresholding, QR code generation for Paperang 1 (384 dots per line)."""
+"""Image processing: dithering, thresholding, QR code generation for Paperang 1 (384 dots per line)."""
 
 from PIL import Image
 import numpy as np
