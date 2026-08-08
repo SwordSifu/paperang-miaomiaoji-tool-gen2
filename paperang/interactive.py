@@ -46,7 +46,7 @@ class PrinterCLI:
     def _help_text(self):
         return """欢迎使用Paperang1终端打印工具@2026
 反馈邮箱：createskyblue@outlook.com
-项目地址：https://github.com/createskyblue/paperang-miaomiaoji-tool-gen2
+项目地址：https://github.com/SwordSifu/paperang-miaomiaoji-tool-gen2/tree/p1-driver
 感谢：https://github.com/ihciah/miaomiaoji-tool
 字体来自：https://github.com/subframe7536/maple-font
 项目为MIT协议

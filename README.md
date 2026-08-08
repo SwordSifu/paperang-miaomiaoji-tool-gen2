@@ -3,17 +3,32 @@
 
 # 🖨️ Paperang 1 喵喵机工具
 
-[![License](https://img.shields.io/github/license/createskyblue/paperang-miaomiaoji-tool-gen2)](LICENSE)
+[![License](https://img.shields.io/github/license/SwordSifu/paperang-miaomiaoji-tool-gen2)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Windows-blue.svg)]()
+[![Branch](https://img.shields.io/badge/branch-p1--driver-blue.svg)](https://github.com/SwordSifu/paperang-miaomiaoji-tool-gen2/tree/p1-driver)
 
-> 基于 [ihciah/paperang-miaomiaoji-tool](https://github.com/ihciah/miaomiaoji-tool) 适配，专为 **喵喵机1代 (Paperang P1)** 优化的蓝牙打印工具。
+> 专为 **喵喵机1代 (Paperang P1)** 优化的蓝牙打印工具。
 > 支持 **命令行模式**（适合脚本/AI 调用）与 **交互式模式**（适合人工直接使用）。
 
 A Python tool for controlling the **Paperang 1 (P1)** portable Bluetooth thermal printer. Supports both a
 **CLI mode** (for scripts / AI agents) and an **interactive mode** (for direct human use).
 
 ![实拍效果](img/PixPin_2026-07-06_22-24-31.jpg)
+
+---
+
+## 📚 项目来源 / Project Source
+
+本仓库为 **P1 驱动移植版**（分支 `p1-driver`），代码谱系如下：
+
+| 项目 | 说明 |
+|---|---|
+| [ihciah/miaomiaoji-tool](https://github.com/ihciah/miaomiaoji-tool) | **喵喵机蓝牙协议逆向**鼻祖项目（P1）。本文本的 P1 驱动即源自于此：CRC 密钥 `0x35769521`、密钥注册握手 `new_key ^ standardKey`、384 点/行位图、单包 2016 字节 |
+| [createskyblue/paperang-miaomiaoji-tool-gen2](https://github.com/createskyblue/paperang-miaomiaoji-tool-gen2) | 基于上述协议的 **P2 二代适配**（CLI 重构、交互式模式、Floyd-Steinberg/自适应阈值图像处理），本仓库的 fork 上游 |
+| **本仓库**（`p1-driver` 分支） | 将 gen2 的 **P2 驱动替换为 P1 驱动**：打印宽度 576→384px、CRC 密钥 `0x00000000→0x35769521`、注册握手改为 `key ^ standardKey`、单包长度 1008→2016、默认浓度 100→95 |
+
+> 需要 **P2 版本**请使用上游仓库 [createskyblue/paperang-miaomiaoji-tool-gen2](https://github.com/createskyblue/paperang-miaomiaoji-tool-gen2)（默认分支），本仓库 `main` 分支即为该上游的未修改镜像。
 
 ---
 
@@ -34,8 +49,8 @@ A Python tool for controlling the **Paperang 1 (P1)** portable Bluetooth thermal
 > *Too lazy? Paste the repo URL into your AI coding assistant and it'll set everything up for you.*
 
 ```bash
-# 1. 克隆仓库
-git clone https://github.com/createskyblue/paperang-miaomiaoji-tool-gen2.git
+# 1. 克隆仓库（p1-driver 分支）
+git clone -b p1-driver https://github.com/SwordSifu/paperang-miaomiaoji-tool-gen2.git
 cd paperang-miaomiaoji-tool-gen2
 
 # 2. 使用 uv 安装依赖（推荐）
@@ -181,13 +196,16 @@ paperang-miaomiaoji-tool-gen2/
 
 ## 🙏 致谢 / Credits
 
-- 原始项目 [ihciah/miaomiaoji-tool](https://github.com/ihciah/miaomiaoji-tool) — 喵喵机蓝牙协议逆向
+- 原始项目 [ihciah/miaomiaoji-tool](https://github.com/ihciah/miaomiaoji-tool) — 喵喵机蓝牙协议逆向（P1 驱动来源）
+- 上游项目 [createskyblue/paperang-miaomiaoji-tool-gen2](https://github.com/createskyblue/paperang-miaomiaoji-tool-gen2) — 二代(P2) CLI 重构、交互式功能、图像处理
 - 字体 [subframe7536/maple-font](https://github.com/subframe7536/maple-font) — MapleMono 等宽字体
-- 作者 [createskyblue](https://github.com/createskyblue) — 一代(P1)适配、CLI 重构、交互式功能
+- 本 fork [SwordSifu/paperang-miaomiaoji-tool-gen2](https://github.com/SwordSifu/paperang-miaomiaoji-tool-gen2) — P1 驱动移植（`p1-driver` 分支）
 
 ---
 
 ## 📄 License
 
 MIT © [ihciah](https://github.com/ihciah), [createskyblue](https://github.com/createskyblue)
+
+本 fork 分支基于上游 MIT 许可修改。
 

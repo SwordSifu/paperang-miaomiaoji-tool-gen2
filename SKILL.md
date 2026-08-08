@@ -123,8 +123,8 @@ uv run python -m paperang text --font-size 32 "测试打印中...\nTesting..."
 
 ```bash
 uv run python -m paperang text --font-size 36 "项目地址" && \
-uv run python -m paperang qrcode "https://github.com/createskyblue/paperang-miaomiaoji-tool-gen2" && \
-uv run python -m paperang text --font-size 24 "github.com/createskyblue/paperang-miaomiaoji-tool-gen2" && \
+uv run python -m paperang qrcode "https://github.com/SwordSifu/paperang-miaomiaoji-tool-gen2" && \
+uv run python -m paperang text --font-size 24 "github.com/SwordSifu/paperang-miaomiaoji-tool-gen2" && \
 uv run python -m paperang text --font-size 36 "作者博客" && \
 uv run python -m paperang qrcode "https://createskyblue.github.io/" && \
 uv run python -m paperang text --font-size 24 "createskyblue.github.io" && \
