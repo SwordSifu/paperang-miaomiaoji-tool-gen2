@@ -11,7 +11,7 @@ class TextConverter:
 
     @staticmethod
     def text2bmp(text, font_size=24):
-        """Render text to a 576px-wide bitmap and convert to printer data.
+        """Render text to a 384px-wide bitmap and convert to printer data.
 
         Args:
             text: The text string to print (supports \\n for newlines).
@@ -36,14 +36,14 @@ class TextConverter:
             except Exception:
                 continue
 
-        # Word-wrap text into lines fitting 576px
+        # Word-wrap text into lines fitting 384px
         lines = []
         for paragraph in text.split('\n'):
             line = ''
             for char in paragraph:
                 test_line = line + char
                 bbox = font.getbbox(test_line)
-                if bbox[2] <= 576:
+                if bbox[2] <= 384:
                     line = test_line
                 else:
                     lines.append(line)
@@ -51,9 +51,9 @@ class TextConverter:
             if line:
                 lines.append(line)
 
-        line_height = font.getbbox('A')[3]
+        line_height = sum(font.getmetrics())
 
-        img = Image.new('L', (576, line_height * len(lines) + 10), 255)
+        img = Image.new('L', (384, line_height * len(lines) + 10), 255)
         draw = ImageDraw.Draw(img)
 
         y_text = 0

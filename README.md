@@ -17,6 +17,18 @@ A Python tool for controlling the **Paperang 2** portable Bluetooth thermal prin
 
 ---
 
+## 🟢 P1 兼容分支说明 / P1 Compatibility
+
+本分支（`p1-384px`）基于上游 P2 驱动，针对 **喵喵机1代 (Paperang P1)** 实测适配：
+
+- **打印宽度 576 → 384px**（`paperang/text.py`、`paperang/image.py`），匹配 P1 的 384 点打印头
+- **修复文字行高**：`font.getbbox('A')[3]`（仅 0.7em）→ `sum(font.getmetrics())` 完整行高，避免多行文字重叠
+- P1 打印机实测可打印文字、图片、二维码（协议走 P2 硬编码注册包，无需 P1 密钥握手）
+
+> 需要原版 P2 功能请使用上游 [createskyblue/paperang-miaomiaoji-tool-gen2](https://github.com/createskyblue/paperang-miaomiaoji-tool-gen2)。
+
+---
+
 ## ✨ 功能特性 / Features
 
 - 🔤 **文本打印** — 支持中英文，可调字体大小（8–72pt），集成 MapleMono 等宽字体

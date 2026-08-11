@@ -115,7 +115,7 @@ class ImageConverter:
         """
         original_img = Image.open(image_path)
 
-        # Auto-rotate: pick the orientation that fits the 576px width better
+        # Auto-rotate: pick the orientation that fits the 384px width better
         width, height = original_img.size
         ratio_original = float(width) / height
         ratio_rotated = float(height) / width
@@ -123,14 +123,14 @@ class ImageConverter:
         if ratio_rotated < ratio_original and ratio_original > 1.2 and ratio_original < 2:
             original_img = original_img.rotate(-90, expand=True)
 
-        if original_img.width > 576:
+        if original_img.width > 384:
             resized_img = original_img.resize(
-                (576, int(original_img.height * 576 / original_img.width)), Image.LANCZOS
+                (384, int(original_img.height * 384 / original_img.width)), Image.LANCZOS
             )
             resized_img = resized_img.convert('L')
         else:
-            resized_img = Image.new("L", (576, original_img.height), 255)
-            paste_x = (576 - original_img.width) // 2
+            resized_img = Image.new("L", (384, original_img.height), 255)
+            paste_x = (384 - original_img.width) // 2
             resized_img.paste(original_img, (paste_x, 0))
 
         if mode in ("floyd", "f"):
@@ -170,11 +170,11 @@ class ImageConverter:
         qr_img = qr_img.convert('1')
 
         qr_width, qr_height = qr_img.size
-        if qr_width > 576:
+        if qr_width > 384:
             raise ValueError("二维码太大无法打印")
-        elif qr_width != 576:
-            new_img = Image.new("1", (576, qr_height), 255)
-            paste_x = (576 - qr_width) // 2
+        elif qr_width != 384:
+            new_img = Image.new("1", (384, qr_height), 255)
+            paste_x = (384 - qr_width) // 2
             new_img.paste(qr_img, (paste_x, 0))
             img_data = ImageConverter.im2bmp(new_img)
         else:
